@@ -19,6 +19,10 @@ export async function sendNotification(config, title, message, payload = {}) {
       }
 
       if (method === "osascript") {
+        if (process.platform !== "darwin") {
+          console.warn('Notification method "osascript" is only supported on macOS.');
+          continue;
+        }
         await execFileAsync("osascript", [
           "-e",
           `display notification ${toAppleScriptString(message)} with title ${toAppleScriptString(title)}`

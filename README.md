@@ -12,13 +12,13 @@ Headless CBSE result checker that:
 
 ## Quick Start
 
-One command to install dependencies, install the background services, pull `gemma4`, and start everything:
+One command to install dependencies, install the background monitor, pull `gemma4`, and start everything:
 
 ```bash
-./scripts/install-and-start.sh
+npm run setup-and-start
 ```
 
-If `.env` does not exist yet, the script will create it from `.env.example`.
+If `.env` does not exist yet, the setup command will create it from `.env.example`.
 
 ## Setup
 
@@ -30,13 +30,30 @@ If `.env` does not exist yet, the script will create it from `.env.example`.
 npm start
 ```
 
-To control the macOS background monitor directly:
+Cross-platform service commands:
+
+```bash
+npm run monitor:start
+npm run monitor:stop
+npm run monitor:status
+```
+
+Direct macOS shell commands:
 
 ```bash
 ./scripts/install-services.sh
 ./scripts/start-monitor.sh
 ./scripts/stop-monitor.sh
 ./scripts/status-monitor.sh
+```
+
+Direct Windows PowerShell commands:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\windows\install-and-start.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\windows\start-monitor.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\windows\stop-monitor.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\windows\status-monitor.ps1
 ```
 
 For a single attempt:
@@ -78,10 +95,10 @@ npm run check-once
 
 ## Notifications
 
-`NOTIFY_METHOD=osascript,email`
+`NOTIFY_METHOD=email`
 
-- supports multiple methods at once, comma-separated
-- example: local macOS popup plus email
+- cross-platform default
+- recommended for Windows
 
 `NOTIFY_METHOD=webhook`
 
@@ -91,6 +108,11 @@ npm run check-once
 
 - sends SMTP email using `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`
 - recipient is `NOTIFY_EMAIL_TO`
+
+`NOTIFY_METHOD=osascript,email`
+
+- macOS-only local popup plus email
+- ignored on non-macOS systems
 
 `NOTIFY_METHOD=stdout`
 
@@ -121,3 +143,6 @@ When the result is found, the checker stores files under `artifacts/`:
 - `.env`, `artifacts/`, and `node_modules/` are gitignored so your credentials, screenshots, and runtime state stay local.
 - CBSE changes result URLs every year. This checker watches `results.cbse.nic.in`, then follows the first matching official result link for your exam.
 - The security pin can defeat OCR on some attempts. The checker retries with a fresh pin before backing off to the next polling cycle.
+- macOS background mode uses `launchd`.
+- Windows background mode uses Task Scheduler.
+- Your existing macOS shell commands still work; the new npm commands are additive, not replacements.
