@@ -1,0 +1,22 @@
+{
+  "name": "cbse-result-checker",
+  "version": "0.1.0",
+  "description": "Headless CBSE result checker with captcha solving and notifications.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "check-once": "node src/index.js --once",
+    "setup-and-start": "./scripts/install-and-start.sh",
+    "postinstall": "playwright install chromium"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "nodemailer": "^6.10.1",
+    "playwright": "^1.53.0",
+    "tesseract.js": "^6.0.1"
+  }
+}
